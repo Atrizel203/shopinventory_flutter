@@ -13,7 +13,7 @@ class ProductLocalDataSourceImpl implements ProductLocalDataSource {
 
   ProductLocalDataSourceImpl({required this.uuid});
 
-  // Datos simulados en memoria
+ 
   final List<Product> _products = [
     Product(
       id: '1',
@@ -36,14 +36,13 @@ class ProductLocalDataSourceImpl implements ProductLocalDataSource {
       name: 'Monitor Curvo 27"',
       description: 'Monitor ultrawide con 144Hz de refresco.',
       imageUrl: 'https://via.placeholder.com/150/0000FF/FFFFFF?Text=Monitor',
-      quantity: 8, // Stock bajo
+      quantity: 8, 
       price: 450.00,
     ),
   ];
 
   @override
   Future<List<Product>> getProducts() async {
-    // Simular una llamada de red
     await Future.delayed(const Duration(seconds: 1));
     return List<Product>.from(_products);
   }
@@ -51,7 +50,6 @@ class ProductLocalDataSourceImpl implements ProductLocalDataSource {
   @override
   Future<void> addProduct(Product product) async {
     await Future.delayed(const Duration(milliseconds: 500));
-    // Creamos un nuevo producto con un ID único
     final newProduct = Product(
         id: uuid.v4(),
         name: product.name,

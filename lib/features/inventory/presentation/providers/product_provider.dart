@@ -9,7 +9,7 @@ class ProductProvider extends ChangeNotifier {
 
   ProductProvider({required this.productRepository});
 
-  // Estado
+  
   NotifierState _state = NotifierState.initial;
   NotifierState get state => _state;
 
@@ -19,7 +19,7 @@ class ProductProvider extends ChangeNotifier {
   String _errorMessage = '';
   String get errorMessage => _errorMessage;
   
-  // Lógica
+  
   Future<void> fetchProducts() async {
     _setState(NotifierState.loading);
     try {
@@ -34,10 +34,10 @@ class ProductProvider extends ChangeNotifier {
   Future<void> addNewProduct(Product product) async {
     try {
       await productRepository.addProduct(product);
-      // Refrescar la lista para mostrar el nuevo producto
+    
       await fetchProducts();
     } catch (e) {
-      // Manejar el error apropiadamente
+      
       print(e);
     }
   }
@@ -46,7 +46,7 @@ class ProductProvider extends ChangeNotifier {
     try {
       await productRepository.deleteProduct(id);
       _products.removeWhere((p) => p.id == id);
-      notifyListeners(); // Actualización optimista para una UI más rápida
+      notifyListeners(); 
     } catch (e) {
       print(e);
     }

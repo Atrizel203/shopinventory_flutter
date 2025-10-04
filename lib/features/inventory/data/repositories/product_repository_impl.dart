@@ -4,14 +4,12 @@ import '../datasources/product_local_datasource.dart';
 
 class ProductRepositoryImpl implements ProductRepository {
   final ProductLocalDataSource localDataSource;
-  // En Fase 2, añadiremos: final ProductRemoteDataSource remoteDataSource;
 
   ProductRepositoryImpl({required this.localDataSource});
 
   @override
   Future<List<Product>> getProducts() async {
-    // En Fase 2, aquí iría la lógica de decidir si llamar a la API o a la caché local.
-    // Por ahora, solo llamamos a la fuente de datos local.
+ 
     return await localDataSource.getProducts();
   }
 
